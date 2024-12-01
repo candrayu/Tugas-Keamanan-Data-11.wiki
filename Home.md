@@ -1,4 +1,58 @@
-# Confidentiality (Kerahasiaan)
+# 1. Authenticity (Otentikasi)
+
+Otentikasi adalah proses untuk memverifikasi identitas pengguna atau sistem yang mencoba mengakses sumber daya. Dalam konteks database, otentikasi sangat penting untuk memastikan bahwa hanya pengguna yang berwenang yang dapat mengakses dan mengelola data. Mari kita bahas secara detail bagaimana **Azure SQL** dan **MySQL** menangani otentikasi.
+
+## Azure SQL
+
+### Metode Otentikasi
+
+1. **Autentikasi SQL**  
+   Azure SQL menyediakan metode autentikasi berbasis username dan password. Pengguna dapat membuat akun SQL dengan kredensial yang diperlukan untuk mengakses database.
+
+2. **Autentikasi Microsoft Entra (Azure Active Directory)**  
+   Azure SQL juga mendukung autentikasi melalui Microsoft Entra (sebelumnya Azure Active Directory). Ini memungkinkan pengguna untuk menggunakan kredensial yang sama yang mereka gunakan untuk mengakses layanan Microsoft lainnya, seperti Office 365. Hal ini memberikan kemudahan dan konsistensi dalam manajemen identitas.
+
+### Manajemen Identitas Terpusat
+
+Dengan menggunakan **Microsoft Entra**, organisasi dapat mengelola identitas pengguna secara terpusat. Ini memungkinkan administrator untuk mengatur izin dan akses pengguna di seluruh layanan Azure, termasuk Azure SQL, dari satu tempat. Hal ini mengurangi kompleksitas dan meningkatkan keamanan.
+
+### Pengelolaan Izin yang Lebih Baik
+
+Azure SQL memungkinkan pengaturan izin yang lebih granular berdasarkan peran pengguna. Dengan **kontrol akses berbasis peran (RBAC)**, administrator dapat memberikan izin yang tepat kepada pengguna berdasarkan peran mereka dalam organisasi. Ini membantu menjaga keamanan data dan memastikan bahwa pengguna hanya memiliki akses yang diperlukan.
+
+### Autentikasi Multifaktor (MFA)
+
+Azure SQL mendukung **autentikasi multifaktor**, yang menambahkan lapisan keamanan tambahan dengan meminta pengguna untuk memberikan lebih dari satu bentuk verifikasi sebelum mendapatkan akses. Misalnya, setelah memasukkan username dan password, pengguna mungkin diminta untuk memasukkan kode yang dikirim ke ponsel mereka. Ini sangat membantu dalam mencegah akses tidak sah, bahkan jika kredensial pengguna telah dicuri.
+
+## MySQL
+
+### Metode Otentikasi
+
+MySQL menggunakan metode autentikasi berbasis username dan password. Setiap pengguna harus memiliki akun dengan kredensial yang valid untuk mengakses database. Meskipun ini adalah metode yang umum, ia memiliki beberapa keterbatasan dalam hal keamanan dan manajemen identitas.
+
+### Plugin Autentikasi
+
+MySQL mendukung beberapa plugin autentikasi, termasuk:
+- **Autentikasi berbasis LDAP**: Memungkinkan pengguna untuk mengautentikasi menggunakan kredensial yang dikelola oleh server LDAP.
+- **Autentikasi berbasis Kerberos**: Memungkinkan integrasi dengan sistem otentikasi Kerberos untuk meningkatkan keamanan.
+
+Namun, meskipun ada dukungan untuk plugin ini, MySQL tidak sekomprehensif Azure SQL dalam hal manajemen identitas dan kontrol akses.
+
+### Keterbatasan dalam Manajemen Identitas
+
+MySQL tidak memiliki sistem manajemen identitas terpusat yang sebanding dengan Microsoft Entra. Pengaturan izin dan akses pengguna dilakukan secara lokal di setiap instance MySQL, yang dapat menjadi rumit dalam lingkungan yang besar atau terdistribusi.
+
+### Keamanan
+
+Meskipun MySQL memiliki beberapa fitur keamanan, seperti enkripsi koneksi (SSL/TLS), tidak ada dukungan bawaan untuk **autentikasi multifaktor**. Pengguna mungkin perlu mengandalkan solusi pihak ketiga untuk menambahkan lapisan keamanan tambahan.
+
+## Kesimpulan
+
+- **Azure SQL** menawarkan solusi otentikasi yang lebih komprehensif dan aman, dengan dukungan untuk berbagai metode otentikasi, manajemen identitas terpusat melalui Microsoft Entra, kontrol akses berbasis peran, dan autentikasi multifaktor. Ini menjadikannya pilihan yang lebih baik untuk organisasi yang memerlukan tingkat keamanan yang tinggi dan manajemen identitas yang efisien.
+
+- **MySQL**, meskipun menyediakan metode otentikasi dasar dan beberapa plugin tambahan, tidak memiliki fitur manajemen identitas dan kontrol akses yang sekuat Azure SQL. Ini dapat membatasi kemampuan organisasi untuk mengelola akses pengguna secara efektif, terutama dalam lingkungan yang lebih besar atau lebih kompleks. Pengguna MySQL mungkin perlu mempertimbangkan solusi tambahan untuk meningkatkan keamanan dan manajemen identitas mereka.
+
+# 2. Confidentiality (Kerahasiaan)
 
 Kerahasiaan data adalah aspek penting dalam keamanan informasi yang memastikan bahwa data hanya dapat diakses oleh pihak yang berwenang. Dalam konteks database, kerahasiaan melibatkan penggunaan teknik enkripsi untuk melindungi data baik saat transit maupun saat tidak aktif. Berikut adalah bagaimana **Azure SQL** dan **MySQL** menangani kerahasiaan data.
 
@@ -52,7 +106,7 @@ MySQL memiliki opsi untuk mengelola kunci enkripsi, tetapi:
 
 - **MySQL**, meskipun mendukung enkripsi data dalam transit dan enkripsi data tidak aktif, tidak memiliki fitur sekuat Azure SQL dalam hal perlindungan data sensitif. Pengguna MySQL mungkin perlu mempertimbangkan solusi tambahan atau praktik terbaik untuk meningkatkan kerahasiaan data mereka, terutama dalam lingkungan yang memerlukan perlindungan data yang ketat.
 
-# Integritas (Integrity)
+# 3. Integritas (Integrity)
 
 **Integritas data** adalah konsep penting dalam manajemen database yang memastikan bahwa data tetap akurat, konsisten, dan dapat diandalkan sepanjang siklus hidupnya. Berikut ini adalah bagaimana **Azure SQL** dan **MySQL** menangani integritas data:
 
